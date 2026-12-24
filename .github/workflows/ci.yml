@@ -1,0 +1,63 @@
+name: StreamSphere CI/CD
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  api-tests:
+    name: API Build & Vitest/Supertest Suite
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: apps/api/package.json
+      - run: npm install
+      - run: npm run build
+      - run: npm test
+
+  python-media-ai-tests:
+    name: Python FastAPI & Media Pipeline Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/media-ai
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: pytest -v
+
+  web-build:
+    name: Next.js Typecheck & Production Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: apps/web/package.json
+      - run: npm install
+      - run: npm run build
+
+  docker-build:
+    name: Validate Docker Builds
+    needs: [api-tests, python-media-ai-tests, web-build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build

@@ -1,0 +1,49 @@
+{
+  "info": {
+    "name": "StreamSphere API v1 (Assessment 13)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Login Admin",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": { "mode": "raw", "raw": "{\"email\":\"admin@streamsphere.io\",\"password\":\"Admin@123!\"}" }
+      }
+    },
+    {
+      "name": "Catalog - List Published",
+      "request": { "method": "GET", "url": "{{baseUrl}}/catalog" }
+    },
+    {
+      "name": "Playback - Authorize",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/playback/authorize",
+        "body": { "mode": "raw", "raw": "{\"contentId\":\"neon-odyssey\",\"deviceFingerprint\":\"postman-device\"}" }
+      }
+    },
+    {
+      "name": "Subscriptions - List Plans",
+      "request": { "method": "GET", "url": "{{baseUrl}}/subscriptions/plans" }
+    },
+    {
+      "name": "Analytics - Recommendations",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/analytics/recommendations"
+      }
+    }
+  ]
+}

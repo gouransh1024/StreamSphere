@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+:root {
+  --neon-purple: #9333ea;
+  --neon-red: #f43f5e;
+  --sky-blue: #0ea5e9;
+  --bg-light: #f6f3ff;
+  --ink: #0f172a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-size: 16px;
+  color: var(--ink);
+  background-color: var(--bg-light);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Lighter Luminous Neon Purple + Neon Red + Sky Blue Aurora Background */
+.neon-mesh-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 58% 52% at 12% 14%, rgba(168, 85, 247, 0.34), transparent 68%),
+    radial-gradient(ellipse 52% 48% at 88% 18%, rgba(255, 42, 109, 0.25), transparent 68%),
+    radial-gradient(ellipse 62% 55% at 52% 92%, rgba(56, 189, 248, 0.36), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 78% 68%, rgba(192, 132, 252, 0.22), transparent 65%),
+    linear-gradient(135deg, #fbfaff 0%, #f0f7ff 48%, #fff1f5 100%);
+  animation: meshShift 18s ease-in-out infinite alternate;
+}
+
+@keyframes meshShift {
+  0% {
+    filter: saturate(1) brightness(1);
+  }
+  100% {
+    filter: saturate(1.12) brightness(1.03);
+  }
+}
+
+/* Frosted Light Glass Panels */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(147, 51, 234, 0.22);
+  border-radius: 1.5rem;
+  box-shadow:
+    0 12px 36px rgba(88, 28, 135, 0.08),
+    0 2px 8px rgba(14, 165, 233, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Bubble-type Buttons tailored for 1920x1080 single-row fit */
+.bubble-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+  padding: 0.65rem 1.2rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+  border: 1.5px solid rgba(147, 51, 234, 0.28);
+  background: rgba(255, 255, 255, 0.85);
+  color: #1e1b4b;
+  box-shadow: 0 3px 10px rgba(88, 28, 135, 0.06);
+}
+
+.bubble-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  border-color: #0ea5e9;
+  color: #0369a1;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.38), 0 6px 16px rgba(14, 165, 233, 0.16);
+  background: #ffffff;
+}
+
+.bubble-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.bubble-btn-primary {
+  background: linear-gradient(135deg, #9333ea 0%, #ff2a6d 52%, #0ea5e9 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  color: #ffffff !important;
+  box-shadow: 0 6px 20px rgba(147, 51, 234, 0.32);
+}
+
+.bubble-btn-primary:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 0 26px rgba(255, 42, 109, 0.48), 0 0 18px rgba(56, 189, 248, 0.42);
+  border-color: #ffffff;
+  color: #ffffff !important;
+}
+
+.bubble-btn-purple {
+  background: rgba(147, 51, 234, 0.14);
+  border: 1.5px solid rgba(147, 51, 234, 0.45);
+  color: #6b21a8;
+}
+.bubble-btn-purple:hover {
+  background: rgba(147, 51, 234, 0.24);
+  color: #581c87;
+  box-shadow: 0 0 22px rgba(168, 85, 247, 0.38);
+}
+
+.bubble-btn-red {
+  background: rgba(255, 42, 109, 0.12);
+  border: 1.5px solid rgba(255, 42, 109, 0.45);
+  color: #be123c;
+}
+.bubble-btn-red:hover {
+  background: rgba(255, 42, 109, 0.22);
+  color: #9f1239;
+  box-shadow: 0 0 22px rgba(255, 42, 109, 0.38);
+}
+
+.bubble-btn-sky {
+  background: rgba(14, 165, 233, 0.13);
+  border: 1.5px solid rgba(14, 165, 233, 0.45);
+  color: #0369a1;
+}
+.bubble-btn-sky:hover {
+  background: rgba(14, 165, 233, 0.24);
+  color: #0c4a6e;
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.42);
+}
+
+/* Light Frosted Content Cards */
+.content-card {
+  border-radius: 1.4rem;
+  overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s ease,
+    border-color 0.24s ease;
+  border: 1.5px solid rgba(147, 51, 234, 0.18);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 8px 24px rgba(88, 28, 135, 0.08);
+}
+
+.content-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: #0ea5e9;
+  box-shadow:
+    0 18px 36px rgba(88, 28, 135, 0.15),
+    0 0 22px rgba(56, 189, 248, 0.26),
+    0 0 16px rgba(255, 42, 109, 0.18);
+}
+
+/* Neon Gradient Text (rich & legible on light backgrounds) */
+.neon-text {
+  background: linear-gradient(90deg, #7e22ce 0%, #e11d48 50%, #0284c7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Inputs for light frosted glass */
+.glass-input {
+  width: 100%;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid rgba(147, 51, 234, 0.28);
+  color: #0f172a;
+  padding: 0.78rem 1.2rem;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-input:focus {
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+}
+
+.glass-input::placeholder {
+  color: #64748b;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.85);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #9333ea, #ff2a6d, #0ea5e9);
+  border-radius: 9999px;
+}
